@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Login — Mangesh Electronics</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="auth-body">
+    <div class="auth-background">
+      <div class="gradient-orb orb-1"></div>
+      <div class="gradient-orb orb-2"></div>
+      <div class="gradient-orb orb-3"></div>
+      <div class="particles-container" id="authParticles"></div>
+    </div>
+
+    <main class="auth-main">
+      <div class="auth-container">
+        <div class="auth-card glassmorphism-premium">
+          <div class="auth-logo">
+            <h1>Mangesh Electronics</h1>
+            <p class="tagline">Future of Technology</p>
+          </div>
+
+          <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="login">Sign In</button>
+            <button class="auth-tab" data-tab="signup">Sign Up</button>
+          </div>
+
+          <form id="loginForm" class="auth-form active" onsubmit="return false;">
+            <h2>Welcome Back</h2>
+            
+            <div class="input-group">
+              <div class="input-icon">📧</div>
+              <input id="email" type="email" required placeholder=" " />
+              <label for="email">Email Address</label>
+            </div>
+            
+            <div class="input-group">
+              <div class="input-icon">🔒</div>
+              <input id="password" type="password" required placeholder=" " />
+              <label for="password">Password</label>
+              <button type="button" class="password-toggle" onclick="togglePassword('password')">
+                <span class="eye-icon">👁️</span>
+              </button>
+            </div>
+
+            <div class="form-options">
+              <label class="checkbox-container">
+                <input type="checkbox" id="rememberMe" />
+                <span class="checkmark"></span>
+                Remember me
+              </label>
+              <a href="#" class="forgot-password">Forgot Password?</a>
+            </div>
+
+            <button type="submit" id="signinBtn" class="btn-glass glass-btn-primary">
+              <span class="btn-text">Sign In</span>
+              <span class="btn-icon">→</span>
+            </button>
+
+            <button type="button" id="demoBtn" class="btn-glass glass-btn-secondary">Use Demo Account</button>
+
+            <p class="demo-note">Demo mode — No real authentication required</p>
+          </form>
+
+          <form id="signupForm" class="auth-form" onsubmit="return false;">
+            <h2>Create Account</h2>
+            
+            <div class="input-group">
+              <div class="input-icon">👤</div>
+              <input id="signupName" type="text" required placeholder=" " />
+              <label for="signupName">Full Name</label>
+            </div>
+            
+            <div class="input-group">
+              <div class="input-icon">📧</div>
+              <input id="signupEmail" type="email" required placeholder=" " />
+              <label for="signupEmail">Email Address</label>
+            </div>
+            
+            <div class="input-group">
+              <div class="input-icon">🔒</div>
+              <input id="signupPassword" type="password" required placeholder=" " />
+              <label for="signupPassword">Password</label>
+              <button type="button" class="password-toggle" onclick="togglePassword('signupPassword')">
+                <span class="eye-icon">👁️</span>
+              </button>
+            </div>
+            
+            <div class="input-group">
+              <div class="input-icon">🔒</div>
+              <input id="signupConfirm" type="password" required placeholder=" " />
+              <label for="signupConfirm">Confirm Password</label>
+              <button type="button" class="password-toggle" onclick="togglePassword('signupConfirm')">
+                <span class="eye-icon">👁️</span>
+              </button>
+            </div>
+
+            <div class="form-options">
+              <label class="checkbox-container">
+                <input type="checkbox" id="agreeTerms" required />
+                <span class="checkmark"></span>
+                I agree to the <a href="#" class="link">Terms & Conditions</a>
+              </label>
+            </div>
+
+            <button type="submit" id="signupBtn" class="btn-glass glass-btn-primary">
+              <span class="btn-text">Create Account</span>
+              <span class="btn-icon">→</span>
+            </button>
+          </form>
+
+          <div class="auth-footer">
+            <a href="index.html" class="back-link">← Back to Shop</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      function togglePassword(inputId) {
+        const input = document.getElementById(inputId);
+        const toggle = input.nextElementSibling.nextElementSibling;
+        const icon = toggle.querySelector('.eye-icon');
+        
+        if (input.type === 'password') {
+          input.type = 'text';
+          icon.textContent = '🙈';
+        } else {
+          input.type = 'password';
+          icon.textContent = '👁️';
+        }
+      }
+
+      // Tab switching with animation
+      document.querySelectorAll('.auth-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          
+          const tabName = tab.dataset.tab;
+          document.querySelectorAll('.auth-form').forEach(form => {
+            form.classList.remove('active');
+            if (form.id === tabName + 'Form') {
+              form.classList.add('active');
+            }
+          });
+        });
+      });
+
+      // Form validation
+      document.getElementById('signinBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+
+        if (!email || !password) {
+          alert('Please fill in all fields');
+          return;
+        }
+
+        if (!isValidEmail(email)) {
+          alert('Please enter a valid email');
+          return;
+        }
+
+        // Store in localStorage for demo
+        localStorage.setItem('demoUser', JSON.stringify({ email, password }));
+        localStorage.setItem('isLoggedIn', 'true');
+        window.location.href = 'index.html';
+      });
+
+      document.getElementById('signupBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('signupName').value;
+        const email = document.getElementById('signupEmail').value;
+        const password = document.getElementById('signupPassword').value;
+        const confirm = document.getElementById('signupConfirm').value;
+
+        if (!name || !email || !password || !confirm) {
+          alert('Please fill in all fields');
+          return;
+        }
+
+        if (!isValidEmail(email)) {
+          alert('Please enter a valid email');
+          return;
+        }
+
+        if (password.length < 6) {
+          alert('Password must be at least 6 characters');
+          return;
+        }
+
+        if (password !== confirm) {
+          alert('Passwords do not match');
+          return;
+        }
+
+        // Store in localStorage for demo
+        localStorage.setItem('demoUser', JSON.stringify({ name, email, password }));
+        localStorage.setItem('isLoggedIn', 'true');
+        window.location.href = 'index.html';
+      });
+
+      document.getElementById('demoBtn').addEventListener('click', () => {
+        localStorage.setItem('demoUser', JSON.stringify({ email: 'demo@mangesh.com', password: 'demo123' }));
+        localStorage.setItem('isLoggedIn', 'true');
+        window.location.href = 'index.html';
+      });
+
+      function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+
+      // Create floating particles
+      const particlesContainer = document.getElementById('authParticles');
+      for (let i = 0; i < 30; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'auth-particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 5 + 's';
+        particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+        particlesContainer.appendChild(particle);
+      }
+    </script>
+
+    <script src="js/auth.js"></script>
+  </body>
+</html>

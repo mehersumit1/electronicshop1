@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mangesh Electronics</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header" id="navbar">
+      <div class="brand">Mangesh Electronics</div>
+      <div class="search-area">
+        <input id="searchInput" placeholder="Search products, brands..." />
+      </div>
+      <div class="actions">
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <select id="sortSelect" aria-label="Sort">
+          <option value="relevance">Sort: Relevance</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+        <button id="cartBtn" class="cart-btn">Cart (<span id="cartCount">0</span>)</button>
+        <!-- User area: login/logout or greeting will be rendered here by js/auth.js -->
+        <div id="userArea" class="user-area">
+          <a href="login.html" id="loginLink" class="btn">Login</a>
+        </div>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-menu-content">
+        <button class="close-menu" id="closeMenu">&times;</button>
+        <div class="mobile-search">
+          <input id="mobileSearchInput" placeholder="Search products, brands..." />
+        </div>
+        <div class="mobile-actions">
+          <select id="mobileSortSelect" aria-label="Sort">
+            <option value="relevance">Sort: Relevance</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+          <button id="mobileCartBtn" class="cart-btn">Cart (<span id="mobileCartCount">0</span>)</button>
+          <div id="mobileUserArea" class="user-area">
+            <a href="login.html" id="mobileLoginLink" class="btn">Login</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Overlay -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- Futuristic Hero Section -->
+    <section class="hero-section" id="hero">
+      <div class="floating-elements">
+        <div class="floating-circle circle-1"></div>
+        <div class="floating-circle circle-2"></div>
+        <div class="floating-circle circle-3"></div>
+        <div class="floating-circle circle-4"></div>
+      </div>
+      <div class="particles-container" id="particles"></div>
+      <div class="cursor-glow" id="cursorGlow"></div>
+      <div class="hero-content">
+        <h1 class="hero-title">
+          <span class="title-line">Welcome to Mangesh Electronics</span>
+          <span class="title-line title-gradient">Future of Electronics</span>
+        </h1>
+        <p class="hero-subtitle">Discover cutting-edge technology with premium quality</p>
+        <button class="cta-button" onclick="scrollToProducts()">
+          <span>Shop Now</span>
+          <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+      <div class="glass-card">
+        <div class="card-icon">⚡</div>
+        <div class="card-text">Latest Tech</div>
+      </div>
+      <div class="glass-card card-2">
+        <div class="card-icon">🔥</div>
+        <div class="card-text">Hot Deals</div>
+      </div>
+    </section>
+
+    <main>
+      <aside class="filters slide-in-left">
+        <h3>Categories</h3>
+        <ul>
+          <li><button class="cat-btn" data-cat="all">All</button></li>
+          <li><button class="cat-btn" data-cat="mobiles">Mobiles</button></li>
+          <li><button class="cat-btn" data-cat="laptops">Laptops</button></li>
+          <li><button class="cat-btn" data-cat="accessories">Accessories</button></li>
+          <li><button class="cat-btn" data-cat="tv">Television (TV)</button></li>
+          <li><button class="cat-btn" data-cat="fridge">Fridges</button></li>
+          <li><button class="cat-btn" data-cat="washing">Washing Machines</button></li>
+          <li><button class="cat-btn" data-cat="camera">Cameras</button></li>
+          <li><button class="cat-btn" data-cat="speaker">Speakers</button></li>
+        </ul>
+      </aside>
+
+      <section class="product-area slide-in-right">
+        <div id="products" class="products-grid"></div>
+        <div id="noResults" class="no-results" style="display:none;text-align:center;padding:40px;color:var(--text-secondary);">
+          <p style="font-size:1.2rem;margin-bottom:10px;">🔍</p>
+          <p>No products found matching your search.</p>
+        </div>
+      </section>
+    </main>
+
+    <div id="cartModal" class="cart-modal hidden">
+      <div class="cart-content">
+        <h2>Your Cart</h2>
+        <div id="cartItems"></div>
+        <div class="cart-footer">
+          <div class="total">Total: ₹<span id="cartTotal">0.00</span></div>
+          <div>
+            <button id="checkoutBtn" class="btn primary">Checkout</button>
+            <button id="closeCart" class="btn">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product details modal -->
+    <div id="productModal" class="product-modal hidden">
+      <div class="product-content glassmorphism">
+        <button id="closeProduct" class="close-btn-glass">&times;</button>
+        <div class="product-grid">
+          <div class="product-gallery">
+            <div class="main-image" id="pd-image">
+              <img src="" alt="Product" id="pd-main-img" />
+            </div>
+            <div class="thumbnail-strip" id="pd-thumbnails"></div>
+          </div>
+          <div class="product-info">
+            <h2 id="pd-title">Product title</h2>
+            <div class="product-meta">
+              <span class="brand-badge" id="pd-brand">Brand</span>
+              <div class="rating-stars" id="pd-rating">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+                <span class="rating-value">0</span>
+              </div>
+            </div>
+            <div class="price-glass" id="pd-price">₹0</div>
+            <p class="description" id="pd-desc">Description</p>
+
+            <div class="specs-section">
+              <h4><span class="icon">⚡</span> Specifications</h4>
+              <div class="specs-grid" id="pd-specs"></div>
+            </div>
+
+            <div class="reviews-section">
+              <h4><span class="icon">💬</span> Customer Reviews</h4>
+              <div class="reviews-list" id="pd-reviews">
+                <div class="review-item glass-card-mini">
+                  <div class="review-header">
+                    <span class="reviewer">John D.</span>
+                    <div class="review-rating">★★★★★</div>
+                  </div>
+                  <p class="review-text">Amazing product! Exactly what I was looking for.</p>
+                </div>
+                <div class="review-item glass-card-mini">
+                  <div class="review-header">
+                    <span class="reviewer">Sarah M.</span>
+                    <div class="review-rating">★★★★☆</div>
+                  </div>
+                  <p class="review-text">Great quality and fast delivery. Highly recommend!</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-buttons">
+              <button id="pd-add" class="btn-glass glass-btn-primary">
+                <span class="btn-icon">🛒</span>
+                <span>Add to Cart</span>
+              </button>
+              <button id="pd-buy" class="btn-glass glass-btn-accent">
+                <span class="btn-icon">⚡</span>
+                <span>Buy Now</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment modal (Credit/Debit card, UPI, EMI) -->
+    <div id="paymentModal" class="payment-modal hidden">
+      <div class="payment-content glassmorphism-premium">
+        <button id="pmClose" class="close-btn-glass">&times;</button>
+        
+        <div class="payment-layout">
+          <!-- Left: Payment Form -->
+          <div class="payment-form-section">
+            <h2>Payment Details</h2>
+            
+            <!-- Payment Method Tabs -->
+            <div class="payment-method-tabs">
+              <button class="payment-tab active" data-method="card">
+                <span class="tab-icon">💳</span>
+                <span>Card</span>
+              </button>
+              <button class="payment-tab" data-method="upi">
+                <span class="tab-icon">📱</span>
+                <span>UPI</span>
+              </button>
+              <button class="payment-tab" data-method="netbanking">
+                <span class="tab-icon">🏦</span>
+                <span>Net Banking</span>
+              </button>
+            </div>
+
+            <!-- Card Form -->
+            <div id="cardForm" class="payment-form-content active">
+              <div class="input-group">
+                <input id="cardName" type="text" required placeholder=" " />
+                <label for="cardName">Cardholder Name</label>
+              </div>
+              
+              <div class="input-group">
+                <input id="cardNumber" type="text" maxlength="19" required placeholder=" " />
+                <label for="cardNumber">Card Number</label>
+                <div class="card-icons">
+                  <span class="card-icon">💳</span>
+                </div>
+              </div>
+              
+              <div class="form-row">
+                <div class="input-group">
+                  <input id="cardExpiry" type="text" maxlength="5" required placeholder=" " />
+                  <label for="cardExpiry">MM/YY</label>
+                </div>
+                <div class="input-group">
+                  <input id="cardCvv" type="password" maxlength="4" required placeholder=" " />
+                  <label for="cardCvv">CVV</label>
+                  <button type="button" class="password-toggle" onclick="togglePaymentPassword('cardCvv')">
+                    <span class="eye-icon">👁️</span>
+                  </button>
+                </div>
+              </div>
+
+              <label class="checkbox-container">
+                <input type="checkbox" id="saveCard" />
+                <span class="checkmark"></span>
+                Save card for future payments
+              </label>
+            </div>
+
+            <!-- UPI Form -->
+            <div id="upiForm" class="payment-form-content">
+              <!-- UPI Payment Method Selection -->
+              <div class="upi-payment-methods">
+                <button class="upi-method-btn active" data-method="vpa">
+                  <span class="upi-icon">📱</span>
+                  <span>UPI ID</span>
+                </button>
+                <button class="upi-method-btn" data-method="qr">
+                  <span class="upi-icon">📷</span>
+                  <span>QR Code</span>
+                </button>
+              </div>
+
+              <!-- UPI ID / VPA Section -->
+              <div id="upiVpaSection" class="upi-section active">
+                <div class="input-group">
+                  <input id="mobileNumber" type="tel" maxlength="10" required placeholder=" " />
+                  <label for="mobileNumber">Mobile Number</label>
+                </div>
+                
+                <div class="input-group">
+                  <input id="upiId" type="text" required placeholder=" " />
+                  <label for="upiId">UPI ID / VPA</label>
+                </div>
+
+                <!-- UPI App Selection -->
+                <div class="upi-apps">
+                  <p class="upi-label">Choose UPI App:</p>
+                  <div class="upi-app-buttons">
+                    <button class="upi-app-btn active" data-app="phonepe">
+                      <span class="app-icon">🟣</span>
+                      <span>PhonePe</span>
+                    </button>
+                    <button class="upi-app-btn" data-app="gpay">
+                      <span class="app-icon">🔵</span>
+                      <span>Google Pay</span>
+                    </button>
+                    <button class="upi-app-btn" data-app="paytm">
+                      <span class="app-icon">🔵</span>
+                      <span>Paytm</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- QR Code Section -->
+              <div id="upiQrSection" class="upi-section">
+                <div class="qr-container">
+                  <div class="qr-placeholder">
+                    <div class="qr-code">
+                      <svg viewBox="0 0 100 100" width="120" height="120">
+                        <rect x="0" y="0" width="100" height="100" fill="white"/>
+                        <rect x="10" y="10" width="30" height="30" fill="black"/>
+                        <rect x="60" y="10" width="30" height="30" fill="black"/>
+                        <rect x="10" y="60" width="30" height="30" fill="black"/>
+                        <rect x="50" y="50" width="10" height="10" fill="black"/>
+                        <rect x="70" y="50" width="10" height="10" fill="black"/>
+                        <rect x="50" y="70" width="10" height="10" fill="black"/>
+                        <rect x="70" y="70" width="10" height="10" fill="black"/>
+                      </svg>
+                    </div>
+                    <p class="qr-text">Scan QR Code with any UPI App</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Net Banking Form -->
+            <div id="netbankingForm" class="payment-form-content">
+              <div class="bank-selection">
+                <select id="bankSelect" class="bank-select">
+                  <option value="">Select Bank</option>
+                  <option value="hdfc">HDFC Bank</option>
+                  <option value="icici">ICICI Bank</option>
+                  <option value="sbi">State Bank of India</option>
+                  <option value="axis">Axis Bank</option>
+                  <option value="kotak">Kotak Mahindra Bank</option>
+                </select>
+              </div>
+            </div>
+
+            <button id="payNowBtn" class="btn-glass glass-btn-primary">
+              <span class="btn-text">Pay Now</span>
+              <span class="btn-icon">→</span>
+            </button>
+          </div>
+
+          <!-- Right: Order Summary & Card Preview -->
+          <div class="payment-summary-section">
+            <!-- Live Card Preview -->
+            <div class="card-preview" id="cardPreview">
+              <div class="card-chip">💳</div>
+              <div class="card-number" id="previewCardNumber">•••• •••• •••• ••••</div>
+              <div class="card-details">
+                <div class="card-holder">
+                  <span class="label">CARDHOLDER</span>
+                  <span id="previewCardName">YOUR NAME</span>
+                </div>
+                <div class="card-expiry">
+                  <span class="label">EXPIRES</span>
+                  <span id="previewCardExpiry">MM/YY</span>
+                </div>
+              </div>
+              <div class="card-brand">VISA</div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="order-summary">
+              <h3>Order Summary</h3>
+              <div id="orderItems" class="order-items"></div>
+              <div class="order-totals">
+                <div class="total-row">
+                  <span>Subtotal</span>
+                  <span id="subtotal">₹0</span>
+                </div>
+                <div class="total-row discount">
+                  <span>Discount</span>
+                  <span id="discount">-₹0</span>
+                </div>
+                <div class="total-row final">
+                  <span>Total</span>
+                  <span id="totalAmount">₹0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="paymentLoading" class="payment-loading hidden">
+          <div class="loading-spinner"></div>
+          <p>Processing payment...</p>
+        </div>
+
+        <!-- Success Animation -->
+        <div id="paymentSuccess" class="payment-success hidden">
+          <div class="success-icon">✓</div>
+          <h3>Payment Successful!</h3>
+          <p>Your order has been placed successfully.</p>
+          <button onclick="closePaymentModal()" class="btn-glass glass-btn-secondary">Continue Shopping</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feedback/Review Section -->
+    <section class="feedback-section" id="feedback">
+      <div class="feedback-container">
+        <h2 class="section-title">Customer Feedback</h2>
+        
+        <div class="feedback-layout">
+          <!-- Feedback Form -->
+          <div class="feedback-form-wrapper glassmorphism-premium">
+            <h3>Share Your Experience</h3>
+            <form id="feedbackForm">
+              <div class="input-group">
+                <input id="feedbackName" type="text" required placeholder=" " />
+                <label for="feedbackName">Your Name</label>
+              </div>
+              
+              <div class="input-group">
+                <input id="feedbackEmail" type="email" required placeholder=" " />
+                <label for="feedbackEmail">Email Address</label>
+              </div>
+              
+              <div class="star-rating">
+                <label class="rating-label">Rating</label>
+                <div class="stars" id="starRating">
+                  <span class="star" data-rating="1">★</span>
+                  <span class="star" data-rating="2">★</span>
+                  <span class="star" data-rating="3">★</span>
+                  <span class="star" data-rating="4">★</span>
+                  <span class="star" data-rating="5">★</span>
+                </div>
+                <input type="hidden" id="ratingValue" value="0" />
+              </div>
+              
+              <div class="input-group">
+                <textarea id="feedbackMessage" rows="4" required placeholder=" "></textarea>
+                <label for="feedbackMessage">Your Feedback</label>
+              </div>
+              
+              <button type="submit" class="btn-glass glass-btn-primary">
+                <span class="btn-text">Submit Feedback</span>
+                <span class="btn-icon">→</span>
+              </button>
+            </form>
+            
+            <!-- Success Message -->
+            <div id="feedbackSuccess" class="feedback-success hidden">
+              <div class="success-icon">✓</div>
+              <h3>Thank You!</h3>
+              <p>Your feedback has been submitted successfully.</p>
+            </div>
+          </div>
+          
+          <!-- Reviews Display -->
+          <div class="reviews-wrapper">
+            <h3>Recent Reviews</h3>
+            <div id="reviewsContainer" class="reviews-container">
+              <div class="no-feedback" id="noFeedback">
+                <span class="no-feedback-icon">💬</span>
+                <p>No feedback yet. Be the first to share your experience!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+  </body>
+</html>
